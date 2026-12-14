@@ -98,9 +98,7 @@
     text-shadow: 0 0 14px var(--border-red), 0 0 30px var(--border-red);
   }
 
-  .title span {
-    color: var(--border-red);
-  }
+  .title span { color: var(--border-red); }
 
   .subtitle {
     font-size: 0.82rem;
@@ -162,13 +160,12 @@
     margin-bottom: 14px;
     display: flex;
     align-items: center;
+    justify-content: space-between;
     gap: 8px;
     text-transform: uppercase;
   }
 
-  .input-group {
-    margin-bottom: 12px;
-  }
+  .input-group { margin-bottom: 12px; }
 
   .input-label {
     display: block;
@@ -374,9 +371,8 @@
     text-transform: uppercase;
   }
 
-  .inject-btn:active {
-    transform: scale(0.97);
-  }
+  .inject-btn:active { transform: scale(0.97); }
+  .inject-btn:disabled { opacity: 0.6; cursor: not-allowed; }
 
   .secondary-btn {
     width: 100%;
@@ -396,34 +392,154 @@
     text-decoration: none;
   }
 
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin: 14px 0;
+  }
+
+  .stat-box {
+    background: #0f1119;
+    border: 1px solid #23283a;
+    border-radius: 9px;
+    padding: 8px;
+    text-align: center;
+  }
+
+  .stat-box span {
+    display: block;
+    font-size: 0.68rem;
+    color: var(--text-dim);
+    text-transform: uppercase;
+    font-weight: 700;
+  }
+
+  .stat-box strong {
+    display: block;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1.05rem;
+    margin-top: 2px;
+  }
+
   .key-card {
     background: #0f1119;
     border: 1px solid #262b3d;
-    border-radius: 9px;
-    padding: 10px 12px;
+    border-radius: 10px;
+    padding: 12px;
     margin-top: 10px;
+  }
+
+  .key-card.revoked-card {
+    border-color: rgba(255, 0, 51, 0.45);
+    background: rgba(255, 0, 51, 0.05);
+  }
+
+  .key-top {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 8px;
   }
 
   .key-code {
     font-family: 'Orbitron', sans-serif;
-    font-size: 0.88rem;
+    font-size: 0.86rem;
     color: #00ff66;
     font-weight: 700;
+    word-break: break-all;
   }
 
-  .mini-copy {
-    background: rgba(0, 240, 255, 0.15);
-    border: 1px solid var(--accent-cyan);
-    color: var(--accent-cyan);
-    padding: 5px 10px;
-    border-radius: 6px;
-    font-family: 'Orbitron', sans-serif;
+  .revoked-card .key-code {
+    color: #ff4d70;
+    text-decoration: line-through;
+  }
+
+  .badges-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 8px;
+  }
+
+  .pill {
     font-size: 0.7rem;
     font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 6px;
+    letter-spacing: 0.4px;
+  }
+
+  .pill-active { background: rgba(0, 255, 102, 0.14); color: #00ff66; border: 1px solid rgba(0, 255, 102, 0.35); }
+  .pill-revoked { background: rgba(255, 0, 51, 0.18); color: #ff4d70; border: 1px solid rgba(255, 0, 51, 0.45); }
+  .pill-logged { background: rgba(0, 240, 255, 0.14); color: #00f0ff; border: 1px solid rgba(0, 240, 255, 0.35); }
+  .pill-unused { background: rgba(132, 141, 158, 0.15); color: #9aa3b5; border: 1px solid rgba(132, 141, 158, 0.3); }
+  .pill-lock { background: rgba(255, 183, 0, 0.15); color: #ffd166; border: 1px solid rgba(255, 183, 0, 0.35); }
+
+  .key-meta {
+    font-size: 0.75rem;
+    color: #9ba4b8;
+    margin-top: 7px;
+    line-height: 1.4;
+  }
+
+  .key-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 10px;
+  }
+
+  .act-btn {
+    padding: 6px 10px;
+    border-radius: 6px;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.68rem;
+    font-weight: 700;
     cursor: pointer;
+    border: 1px solid;
+  }
+
+  .btn-copy { background: rgba(0, 240, 255, 0.12); border-color: var(--accent-cyan); color: var(--accent-cyan); }
+  .btn-revoke { background: rgba(255, 0, 51, 0.14); border-color: #ff0033; color: #ff4d70; }
+  .btn-activate { background: rgba(0, 255, 102, 0.14); border-color: #00ff66; color: #00ff66; }
+  .btn-reset { background: rgba(255, 183, 0, 0.14); border-color: #ffb700; color: #ffd166; }
+  .btn-del { background: rgba(132, 141, 158, 0.12); border-color: #4a5268; color: #9aa3b5; }
+
+  .warn-banner {
+    background: rgba(255, 183, 0, 0.14);
+    border: 1px solid #ffb700;
+    color: #ffd166;
+    padding: 10px;
+    border-radius: 9px;
+    font-size: 0.78rem;
+    margin-bottom: 12px;
+    line-height: 1.4;
+    display: none;
+  }
+
+  .import-row {
+    display: flex;
+    gap: 8px;
+    margin-top: 12px;
+  }
+
+  .import-row input {
+    padding: 9px 10px;
+    font-size: 0.8rem;
+  }
+
+  .import-row button {
+    padding: 0 12px;
+    border-radius: 9px;
+    background: #171b29;
+    border: 1px solid #00f0ff;
+    color: #00f0ff;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.72rem;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
   }
 
   .terminal {
@@ -450,9 +566,7 @@
     to { opacity: 1; transform: translateY(0); }
   }
 
-  .sensi-row {
-    margin-bottom: 11px;
-  }
+  .sensi-row { margin-bottom: 11px; }
 
   .sensi-header {
     display: flex;
@@ -570,15 +684,14 @@
     <h1 class="title">RAYAN <span>PRO</span></h1>
     <p class="subtitle">Precision Headshot & Sensi Engine</p>
     <div class="status-bar">
-      <span class="dot"></span> VIP SERVER ONLINE • 100% MAIN ID SAFE
+      <span class="dot"></span> VIP SERVER ONLINE • 1-DEVICE LOCKED
     </div>
   </div>
 
   <!-- VIP KEY LOGIN -->
   <div id="login-screen" class="panel">
     <div class="panel-title">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-      VIP ACCESS LOCKED
+      <span>🔒 VIP ACCESS LOCKED</span>
     </div>
 
     <div class="input-group">
@@ -587,22 +700,37 @@
       <div class="error-msg" id="login-error">❌ INVALID OR EXPIRED VIP KEY!</div>
     </div>
 
-    <button class="inject-btn" onclick="_0x7c11()">🔓 UNLOCK RAYAN PRO</button>
+    <button class="inject-btn" id="unlock-btn" onclick="_0x7c11()">🔓 UNLOCK RAYAN PRO</button>
     <a href="https://wa.me/" target="_blank" class="secondary-btn">📩 DON'T HAVE A KEY? BUY ON WHATSAPP</a>
   </div>
 
   <!-- ADMIN PANEL -->
   <div id="admin-screen" class="panel" style="display:none; border-color: #00f0ff;">
     <div class="panel-title" style="color: #00f0ff;">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>
-      RAYAN PRO — ADMIN KEY GENERATOR
+      <span>🛡️ RAYAN PRO — CLOUD ADMIN</span>
+      <button class="act-btn btn-copy" onclick="_0x77d2()">🔄 SYNC</button>
+    </div>
+
+    <div class="warn-banner" id="db-warn">
+      ⚠️ <strong>Cloud DB Not Connected Yet:</strong> Paste your <code>rayanx-panel</code> Realtime Database URL into <code>DB_URL</code> inside <code>index.html</code>.
     </div>
 
     <div class="platform-grid" style="margin-bottom: 10px;">
-      <button class="inject-btn" style="font-size: 0.78rem; padding: 12px;" onclick="_0x4b2a('3D')">+ 3-DAY KEY</button>
-      <button class="inject-btn" style="font-size: 0.78rem; padding: 12px; background: linear-gradient(90deg, #006677, #00b8d4, #006677); border-color: #00f0ff;" onclick="_0x4b2a('7D')">+ 7-DAY KEY</button>
+      <button class="inject-btn" style="font-size: 0.76rem; padding: 12px;" onclick="_0x4b2a('3D')">+ 3-DAY KEY</button>
+      <button class="inject-btn" style="font-size: 0.76rem; padding: 12px; background: linear-gradient(90deg, #006677, #00b8d4, #006677); border-color: #00f0ff;" onclick="_0x4b2a('7D')">+ 7-DAY KEY</button>
     </div>
-    <button class="inject-btn" style="font-size: 0.82rem; padding: 13px; background: linear-gradient(90deg, #7a5200, #ffb700, #7a5200); border-color: #ffe066; color: #050508; box-shadow: 0 0 22px rgba(255, 183, 0, 0.45);" onclick="_0x4b2a('30D')">👑 + 30-DAY KEY (1 MONTH)</button>
+    <button class="inject-btn" style="font-size: 0.8rem; padding: 13px; background: linear-gradient(90deg, #7a5200, #ffb700, #7a5200); border-color: #ffe066; color: #050508; box-shadow: 0 0 22px rgba(255, 183, 0, 0.45);" onclick="_0x4b2a('30D')">👑 + 30-DAY KEY (1 MONTH)</button>
+
+    <div class="import-row">
+      <input type="text" id="import-key-input" placeholder="Track old key (e.g. RPRO-30D-1763-HD)">
+      <button onclick="_0x99e1()">+ TRACK</button>
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat-box"><span>Total Keys</span><strong id="st-total" style="color:#fff;">0</strong></div>
+      <div class="stat-box"><span>Logged In</span><strong id="st-logged" style="color:#00f0ff;">0</strong></div>
+      <div class="stat-box"><span>Revoked</span><strong id="st-revoked" style="color:#ff4d70;">0</strong></div>
+    </div>
 
     <div id="generated-keys-list"></div>
 
@@ -618,20 +746,11 @@
     </div>
 
     <div class="panel">
-      <div class="panel-title">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect><line x1="12" y1="18" x2="12.01" y2="18"></line></svg>
-        01. Select Device & Game
-      </div>
+      <div class="panel-title"><span>📱 01. Select Device & Game</span></div>
 
       <div class="platform-grid">
-        <div class="plat-btn active" id="btn-ios" onclick="_0x5d12('ios')">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.32c.64-.78 1.08-1.86.96-2.94-.93.04-2.06.62-2.72 1.4-.58.68-1.1 1.78-.96 2.84 1.04.08 2.08-.52 2.72-1.3z"/></svg>
-          iOS / iPHONE
-        </div>
-        <div class="plat-btn" id="btn-android" onclick="_0x5d12('android')">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.6 9.48l1.84-3.18c.16-.31.04-.69-.26-.85-.29-.15-.65-.06-.83.22l-1.88 3.24c-2.86-1.21-6.08-1.21-8.94 0L5.65 5.67c-.19-.28-.54-.37-.83-.22-.3.16-.42.54-.26.85l1.84 3.18C4.8 10.85 3.5 12.62 3.5 14.5h17c0-1.88-1.3-3.65-2.9-5.02zM8.5 12.5c-.55 0-1-.45-1-1s.45-1 1-1 1 .45 1 1-.45 1-1 1zm7 0c-.55 0-1-.45-1-1s.45-1 1-1 1 .45 1 1-.45 1-1 1z"/></svg>
-          ANDROID
-        </div>
+        <div class="plat-btn active" id="btn-ios" onclick="_0x5d12('ios')">iOS / iPHONE</div>
+        <div class="plat-btn" id="btn-android" onclick="_0x5d12('android')">ANDROID</div>
       </div>
 
       <div class="input-group" id="brand-group" style="display:none;">
@@ -651,7 +770,7 @@
       </div>
 
       <div class="input-group">
-        <label class="input-label" id="model-label">Select iPhone Model (Up to iPhone 18)</label>
+        <label class="input-label" id="model-label">Select iPhone / iPad Model (Up to iPhone 18)</label>
         <select id="device-select"></select>
       </div>
 
@@ -665,16 +784,11 @@
     </div>
 
     <div class="panel">
-      <div class="panel-title">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
-        02. Pro Aim & Drag Modules
-      </div>
+      <div class="panel-title"><span>⚡ 02. Pro Aim & Drag Modules</span></div>
 
       <div class="toggle-item">
         <div class="toggle-left">
-          <div class="icon-box">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="3"/></svg>
-          </div>
+          <div class="icon-box">🎯</div>
           <div class="toggle-info">
             <h4>Head-Lock Drag Curve</h4>
             <p>Calibrates Y-axis swipe velocity to head hitbox</p>
@@ -685,9 +799,7 @@
 
       <div class="toggle-item">
         <div class="toggle-left">
-          <div class="icon-box">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M2 12h20"/></svg>
-          </div>
+          <div class="icon-box">➕</div>
           <div class="toggle-info">
             <h4>Zero Recoil Stabilizer</h4>
             <p>Tightens crosshair bloom on SMG & AR sprays</p>
@@ -698,9 +810,7 @@
 
       <div class="toggle-item">
         <div class="toggle-left">
-          <div class="icon-box">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
-          </div>
+          <div class="icon-box">⚡</div>
           <div class="toggle-info">
             <h4>Touch Response Overclock</h4>
             <p>Eliminates swipe delay on fast flick shots</p>
@@ -711,9 +821,7 @@
 
       <div class="toggle-item">
         <div class="toggle-left">
-          <div class="icon-box">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-          </div>
+          <div class="icon-box">🔫</div>
           <div class="toggle-info">
             <h4>One-Tap Deagle & M1887 Sync</h4>
             <p>Optimizes single-shot snap & release timing</p>
@@ -724,9 +832,7 @@
 
       <div class="toggle-item" style="margin-bottom:0;">
         <div class="toggle-left">
-          <div class="icon-box">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-          </div>
+          <div class="icon-box">🛡️</div>
           <div class="toggle-info">
             <h4>Anti-Ban Hardware Shield</h4>
             <p>Pure display & touch tuning (0% Ban Risk)</p>
@@ -741,24 +847,12 @@
     <div class="terminal" id="terminal"></div>
 
     <div class="panel results-box" id="results-box">
-      <div class="panel-title" style="color: #00f0ff;">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
-        RAYAN PRO CALIBRATED SENSI (0–200)
-      </div>
-
+      <div class="panel-title" style="color: #00f0ff;"><span>✅ RAYAN PRO CALIBRATED SENSI (0–200)</span></div>
       <div id="sensi-bars"></div>
-
       <div class="hardware-grid">
-        <div class="hw-card">
-          <span id="hw-label-1">RECOMMENDED DPI</span>
-          <strong id="hw-val-1">540 DPI</strong>
-        </div>
-        <div class="hw-card">
-          <span>FIRE BUTTON SIZE</span>
-          <strong id="hw-val-2">44%</strong>
-        </div>
+        <div class="hw-card"><span id="hw-label-1">RECOMMENDED DPI</span><strong id="hw-val-1">540 DPI</strong></div>
+        <div class="hw-card"><span>FIRE BUTTON SIZE</span><strong id="hw-val-2">44%</strong></div>
       </div>
-
       <div class="pro-tip" id="drag-guide"></div>
       <button class="copy-btn" id="copy-btn" onclick="_0x4c99()">📋 COPY ALL SETTINGS</button>
     </div>
@@ -766,6 +860,13 @@
 </div>
 
 <script>
+// =========================================================================
+// 👇 PASTE YOUR rayanx-panel REALTIME DATABASE URL BELOW 👇
+const DB_URL = "https://rayanx-panel-default-rtdb.asia-southeast1.firebasedatabase.app/";
+// =========================================================================
+
+const _dbBase = DB_URL && DB_URL.startsWith("http") ? DB_URL.replace(/\/+$/, "") : "";
+
 (function(){
   document.addEventListener('keydown',function(_e){
     if(_e.keyCode===0x7b||(_e.ctrlKey&&_e.shiftKey&&(_e.keyCode===0x49||_e.keyCode===0x4a||_e.keyCode===0x43))||(_e.ctrlKey&&(_e.keyCode===0x55||_e.keyCode===0x53))||(_e.metaKey&&_e.altKey&&(_e.keyCode===0x49||_e.keyCode===0x55))){
@@ -773,6 +874,75 @@
     }
   });
 })();
+
+function _getDeviceId(){
+  let _id = localStorage.getItem('_rx_did');
+  if(!_id){
+    const _rnd = Math.random().toString(36).substring(2,8).toUpperCase();
+    const _scr = (window.screen.width||0) + "x" + (window.screen.height||0);
+    _id = "DEV-" + _rnd + "-" + _scr;
+    localStorage.setItem('_rx_did', _id);
+  }
+  return _id;
+}
+
+function _getDeviceSummary(){
+  const _ua = navigator.userAgent || "";
+  let _dev = "Mobile Device";
+  if(/iPad/i.test(_ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) _dev = "Apple iPad";
+  else if(/iPhone/i.test(_ua)) _dev = "Apple iPhone";
+  else if(/Samsung|SM-/i.test(_ua)) _dev = "Samsung Android";
+  else if(/Redmi|POCO|Xiaomi|M2/i.test(_ua)) _dev = "Xiaomi / Redmi / POCO";
+  else if(/Realme|RMX/i.test(_ua)) _dev = "Realme Android";
+  else if(/Oppo|CPH/i.test(_ua)) _dev = "Oppo Android";
+  else if(/Vivo|V2/i.test(_ua)) _dev = "Vivo Android";
+  else if(/Android/i.test(_ua)) _dev = "Android Phone";
+  else if(/Windows|Mac/i.test(_ua)) _dev = "PC / Laptop";
+  return `${_dev} (${window.screen.width}x${window.screen.height})`;
+}
+
+function _timeAgo(_ts){
+  if(!_ts) return "Never";
+  const _sec = Math.floor((Date.now() - _ts) / 1000);
+  if(_sec < 60) return "Just now";
+  const _min = Math.floor(_sec / 60);
+  if(_min < 60) return _min + "m ago";
+  const _hr = Math.floor(_min / 60);
+  if(_hr < 24) return _hr + "h ago";
+  return Math.floor(_hr / 24) + "d ago";
+}
+
+async function _dbGet(_path){
+  if(!_dbBase) return null;
+  const _r = await fetch(`${_dbBase}/${_path}.json?t=${Date.now()}`);
+  if(!_r.ok) throw new Error("DB Read Failed");
+  return await _r.json();
+}
+
+async function _dbPut(_path, _data){
+  if(!_dbBase) return null;
+  const _r = await fetch(`${_dbBase}/${_path}.json`, {
+    method: "PUT",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(_data)
+  });
+  return await _r.json();
+}
+
+async function _dbPatch(_path, _data){
+  if(!_dbBase) return null;
+  const _r = await fetch(`${_dbBase}/${_path}.json`, {
+    method: "PATCH",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(_data)
+  });
+  return await _r.json();
+}
+
+async function _dbDelete(_path){
+  if(!_dbBase) return null;
+  await fetch(`${_dbBase}/${_path}.json`, { method: "DELETE" });
+}
 
 const _0x9a=(_s)=>_s.length===0xa&&(_s.charCodeAt(0)^_s.charCodeAt(5))===0x71&&(_s.charCodeAt(1)+_s.charCodeAt(9))===0x7a&&(_s.charCodeAt(2)*_s.charCodeAt(6))===0x131f&&(_s.charCodeAt(3)+_s.charCodeAt(4)+_s.charCodeAt(7)+_s.charCodeAt(8))===0xfa;
 
@@ -783,91 +953,332 @@ function _0x3f1c(_t,_d){
   return _h.toString(0x24).toUpperCase().padStart(2,'0');
 }
 
-function _0x4b2a(_t){
-  const _d=Math.floor(0x3e8+Math.random()*0x2328).toString();
-  const _k='RPRO-'+_t+'-'+_d+'-'+_0x3f1c(_t,_d);
-  const _l=JSON.parse(localStorage.getItem('_rx_ak')||'[]');
-  const _lb=_t==='3D'?'3 Days':(_t==='7D'?'7 Days':'30 Days (1 Month)');
-  _l.unshift({key:_k,type:_lb});
-  localStorage.setItem('_rx_ak',JSON.stringify(_l.slice(0,0xf)));
-  _0x77d2();
-}
-
-function _0x77d2(){
-  const _el=document.getElementById('generated-keys-list');
-  const _l=JSON.parse(localStorage.getItem('_rx_ak')||'[]');
-  _el.innerHTML='';
-  _l.forEach((_it,_ix)=>{
-    _el.innerHTML+=`<div class="key-card"><div><div class="key-code">${_it.key}</div><div style="font-size:0.72rem;color:#848d9e;">Package: ${_it.type}</div></div><button class="mini-copy" id="kcopy-${_ix}" onclick="_0x11b0('${_it.key}',${_ix})">COPY</button></div>`;
-  });
-}
-
-function _0x11b0(_k,_ix){
-  navigator.clipboard.writeText(_k).then(()=>{
-    const _b=document.getElementById('kcopy-'+_ix);
-    if(_b){_b.innerText='COPIED!';setTimeout(()=>{_b.innerText='COPY';},0x5dc);}
-  });
-}
-
 function _0x8d1e(_r){
   const _c=_r.trim().toUpperCase();
   const _p=_c.split('-');
   if(_p.length!==4||_p[0]!=='RPRO'||(_p[1]!=='3D'&&_p[1]!=='7D'&&_p[1]!=='30D')||!/^\d{4}$/.test(_p[2]))return null;
   if(_0x3f1c(_p[1],_p[2])!==_p[3])return null;
   const _dy=_p[1]==='3D'?3:(_p[1]==='7D'?7:30);
-  return{key:_c,days:_dy};
+  return{key:_c,days:_dy,type:_dy===3?'3 Days':(_dy===7?'7 Days':'30 Days (1 Month)')};
 }
 
-function _0x7c11(){
+let _adminTimer = null;
+let _sessionTimer = null;
+
+async function _0x4b2a(_t){
+  const _d=Math.floor(0x3e8+Math.random()*0x2328).toString();
+  const _k='RPRO-'+_t+'-'+_d+'-'+_0x3f1c(_t,_d);
+  const _dy=_t==='3D'?3:(_t==='7D'?7:30);
+  const _lb=_dy===3?'3 Days':(_dy===7?'7 Days':'30 Days (1 Month)');
+  const _rec = {
+    key: _k,
+    days: _dy,
+    type: _lb,
+    status: "ACTIVE",
+    used: false,
+    deviceId: null,
+    deviceInfo: null,
+    createdAt: Date.now(),
+    activatedAt: null,
+    expiry: null,
+    lastLogin: null
+  };
+
+  if(_dbBase){
+    await _dbPut(`rpro_keys/${_k}`, _rec);
+  } else {
+    const _l=JSON.parse(localStorage.getItem('_rx_ak')||'[]');
+    _l.unshift(_rec);
+    localStorage.setItem('_rx_ak',JSON.stringify(_l));
+  }
+  _0x77d2();
+}
+
+async function _0x99e1(){
+  const _inp = document.getElementById('import-key-input');
+  const _parsed = _0x8d1e(_inp.value);
+  if(!_parsed){ alert("Invalid RPRO Key format!"); return; }
+  if(_dbBase){
+    const _existing = await _dbGet(`rpro_keys/${_parsed.key}`);
+    if(!_existing){
+      await _dbPut(`rpro_keys/${_parsed.key}`, {
+        key: _parsed.key,
+        days: _parsed.days,
+        type: _parsed.type,
+        status: "ACTIVE",
+        used: false,
+        deviceId: null,
+        deviceInfo: null,
+        createdAt: Date.now(),
+        activatedAt: null,
+        expiry: null,
+        lastLogin: null
+      });
+    }
+  }
+  _inp.value = "";
+  _0x77d2();
+}
+
+async function _toggleKeyStatus(_k, _newStatus){
+  if(!_dbBase) return;
+  await _dbPatch(`rpro_keys/${_k}`, { status: _newStatus });
+  _0x77d2();
+}
+
+async function _resetKeyDevice(_k){
+  if(!_dbBase) return;
+  await _dbPatch(`rpro_keys/${_k}`, { deviceId: null, deviceInfo: null, used: false });
+  _0x77d2();
+}
+
+async function _deleteKey(_k){
+  if(!_dbBase) return;
+  await _dbDelete(`rpro_keys/${_k}`);
+  _0x77d2();
+}
+
+async function _0x77d2(){
+  const _el=document.getElementById('generated-keys-list');
+  document.getElementById('db-warn').style.display = _dbBase ? 'none' : 'block';
+
+  let _items = [];
+  if(_dbBase){
+    try {
+      const _raw = await _dbGet('rpro_keys');
+      if(_raw){
+        _items = Object.values(_raw).sort((a,b)=>(b.createdAt||0)-(a.createdAt||0));
+      }
+    } catch(_e){
+      _el.innerHTML = `<div style="color:#ff4d70;font-size:0.8rem;margin-top:10px;">⚠️ Error connecting to Firebase DB. Check DB_URL & Rules.</div>`;
+      return;
+    }
+  } else {
+    _items = JSON.parse(localStorage.getItem('_rx_ak')||'[]');
+  }
+
+  let _loggedCount = 0, _revokedCount = 0;
+  _items.forEach(it => {
+    if(it.used) _loggedCount++;
+    if(it.status === 'REVOKED') _revokedCount++;
+  });
+
+  document.getElementById('st-total').innerText = _items.length;
+  document.getElementById('st-logged').innerText = _loggedCount;
+  document.getElementById('st-revoked').innerText = _revokedCount;
+
+  _el.innerHTML = '';
+  if(_items.length === 0){
+    _el.innerHTML = `<div style="text-align:center;color:#848d9e;font-size:0.8rem;padding:16px;">No keys generated yet. Tap +3D / +7D / +30D above.</div>`;
+    return;
+  }
+
+  _items.forEach((_it, _ix)=>{
+    const _isRevoked = _it.status === 'REVOKED';
+    const _isUsed = !!_it.used;
+    const _hasLock = !!_it.deviceId;
+    let _expText = `Duration: ${_it.type} (Starts on 1st login)`;
+    if(_it.expiry){
+      const _remH = Math.round((_it.expiry - Date.now()) / 3600000);
+      _expText = _remH > 0 ? `⏳ ${Math.ceil(_remH/24)}d (${_remH}h) remaining` : `⌛ EXPIRED`;
+    }
+
+    _el.innerHTML += `
+      <div class="key-card ${_isRevoked ? 'revoked-card' : ''}">
+        <div class="key-top">
+          <div class="key-code">${_it.key}</div>
+          <button class="act-btn btn-copy" id="kcopy-${_ix}" onclick="_0x11b0('${_it.key}',${_ix})">📋 COPY</button>
+        </div>
+        <div class="badges-row">
+          <span class="pill ${_isRevoked ? 'pill-revoked' : 'pill-active'}">${_isRevoked ? '🔴 REVOKED' : '🟢 ACTIVE'}</span>
+          <span class="pill ${_isUsed ? 'pill-logged' : 'pill-unused'}">${_isUsed ? '📱 LOGGED IN' : '⚪ NOT USED YET'}</span>
+          ${_hasLock ? `<span class="pill pill-lock">🔒 1-DEVICE LOCKED</span>` : ''}
+        </div>
+        <div class="key-meta">
+          <div>📦 <strong>${_it.type}</strong> • ${_expText}</div>
+          ${_isUsed ? `<div>📲 Device: <strong>${_it.deviceInfo || 'Unknown'}</strong> • Last seen: ${_timeAgo(_it.lastLogin)}</div>` : ''}
+        </div>
+        <div class="key-actions">
+          ${_isRevoked
+            ? `<button class="act-btn btn-activate" onclick="_toggleKeyStatus('${_it.key}','ACTIVE')">✅ ACTIVATE</button>`
+            : `<button class="act-btn btn-revoke" onclick="_toggleKeyStatus('${_it.key}','REVOKED')">🚫 REVOKE</button>`
+          }
+          ${_hasLock ? `<button class="act-btn btn-reset" onclick="_resetKeyDevice('${_it.key}')">🔓 RESET DEVICE</button>` : ''}
+          <button class="act-btn btn-del" onclick="_deleteKey('${_it.key}')">🗑️</button>
+        </div>
+      </div>`;
+  });
+}
+
+function _0x11b0(_k,_ix){
+  navigator.clipboard.writeText(_k).then(()=>{
+    const _b=document.getElementById('kcopy-'+_ix);
+    if(_b){_b.innerText='✅ COPIED!';setTimeout(()=>{_b.innerText='📋 COPY';},1500);}
+  });
+}
+
+async function _0x7c11(){
   const _v=document.getElementById('key-input').value.trim().toUpperCase();
   const _e=document.getElementById('login-error');
+  const _btn=document.getElementById('unlock-btn');
   _e.style.display='none';
+
   if(_0x9a(_v)){
     document.getElementById('login-screen').style.display='none';
     document.getElementById('admin-screen').style.display='block';
-    _0x77d2();return;
+    _0x77d2();
+    if(_adminTimer) clearInterval(_adminTimer);
+    _adminTimer = setInterval(_0x77d2, 10000);
+    return;
   }
+
   const _o=_0x8d1e(_v);
   if(!_o){_e.innerText='❌ INVALID ACCESS KEY!';_e.style.display='block';return;}
+
+  const _myDev = _getDeviceId();
+  const _myInfo = _getDeviceSummary();
+
+  if(_dbBase){
+    _btn.disabled = true;
+    _btn.innerText = "⏳ VERIFYING WITH VIP SERVER...";
+    try {
+      let _rec = await _dbGet(`rpro_keys/${_o.key}`);
+      const _now = Date.now();
+
+      if(!_rec){
+        _rec = {
+          key: _o.key,
+          days: _o.days,
+          type: _o.type,
+          status: "ACTIVE",
+          used: true,
+          deviceId: _myDev,
+          deviceInfo: _myInfo,
+          createdAt: _now,
+          activatedAt: _now,
+          expiry: _now + (_o.days * 86400000),
+          lastLogin: _now
+        };
+        await _dbPut(`rpro_keys/${_o.key}`, _rec);
+      } else {
+        if(_rec.status === "REVOKED"){
+          _e.innerText = '🚫 THIS KEY HAS BEEN REVOKED BY ADMIN!';
+          _e.style.display = 'block';
+          _btn.disabled = false; _btn.innerText = "🔓 UNLOCK RAYAN PRO";
+          return;
+        }
+        if(_rec.deviceId && _rec.deviceId !== _myDev){
+          _e.innerText = '🔒 KEY LOCKED TO ANOTHER DEVICE! (1-Device Limit)';
+          _e.style.display = 'block';
+          _btn.disabled = false; _btn.innerText = "🔓 UNLOCK RAYAN PRO";
+          return;
+        }
+        const _exp = _rec.expiry || (_now + (_o.days * 86400000));
+        if(_now > _exp){
+          _e.innerText = '⏳ KEY EXPIRED! BUY A NEW KEY ON WHATSAPP.';
+          _e.style.display = 'block';
+          _btn.disabled = false; _btn.innerText = "🔓 UNLOCK RAYAN PRO";
+          return;
+        }
+        _rec.used = true;
+        _rec.deviceId = _myDev;
+        _rec.deviceInfo = _myInfo;
+        if(!_rec.activatedAt) _rec.activatedAt = _now;
+        _rec.expiry = _exp;
+        _rec.lastLogin = _now;
+        await _dbPatch(`rpro_keys/${_o.key}`, {
+          used: true,
+          deviceId: _myDev,
+          deviceInfo: _myInfo,
+          activatedAt: _rec.activatedAt,
+          expiry: _rec.expiry,
+          lastLogin: _now
+        });
+      }
+
+      localStorage.setItem('_rx_as', JSON.stringify({ key: _o.key, expiry: _rec.expiry }));
+      _btn.disabled = false; _btn.innerText = "🔓 UNLOCK RAYAN PRO";
+      _0x55a1(_rec.expiry, _o.key);
+      return;
+    } catch(_err){
+      _e.innerText = '⚠️ SERVER CONNECTION ERROR. TRY AGAIN.';
+      _e.style.display = 'block';
+      _btn.disabled = false; _btn.innerText = "🔓 UNLOCK RAYAN PRO";
+      return;
+    }
+  }
+
   const _sk='_rx_e_'+_o.key;
   let _ex=localStorage.getItem(_sk);
   if(!_ex){_ex=Date.now()+(_o.days*0x5265c00);localStorage.setItem(_sk,_ex);}else{_ex=parseInt(_ex,0xa);}
   if(Date.now()>_ex){_e.innerText='⏳ KEY EXPIRED! BUY A NEW KEY ON WHATSAPP.';_e.style.display='block';return;}
   localStorage.setItem('_rx_as',JSON.stringify({key:_o.key,expiry:_ex}));
-  _0x55a1(_ex);
+  _0x55a1(_ex, _o.key);
 }
 
-function _0x55a1(_ex){
+function _0x55a1(_ex, _key){
   document.getElementById('login-screen').style.display='none';
   document.getElementById('admin-screen').style.display='none';
   document.getElementById('main-app').style.display='block';
   const _h=Math.max(1,Math.round((_ex-Date.now())/0x36ee80));
   const _st=_h>=48?`${Math.ceil(_h/24)}D LEFT`:`${_h}H LEFT`;
-  document.getElementById('license-status').innerText=`✅ VIP ACTIVE (${_st})`;
+  document.getElementById('license-status').innerText=`✅ VIP ACTIVE (${_st}) • 🔒 LOCKED`;
+
+  if(_dbBase && _key){
+    if(_sessionTimer) clearInterval(_sessionTimer);
+    _sessionTimer = setInterval(async ()=>{
+      try {
+        const _rec = await _dbGet(`rpro_keys/${_key}`);
+        if(!_rec || _rec.status === "REVOKED" || (_rec.deviceId && _rec.deviceId !== _getDeviceId()) || Date.now() > (_rec.expiry||0)){
+          _0x1f44('🚫 ACCESS REVOKED OR RESET BY ADMIN!');
+        }
+      } catch(_e){}
+    }, 12000);
+  }
 }
 
 function _0x6e09(){
+  if(_adminTimer) clearInterval(_adminTimer);
   document.getElementById('admin-screen').style.display='none';
   document.getElementById('main-app').style.display='block';
   document.getElementById('license-status').innerText='👑 ADMIN MODE UNLOCKED';
 }
 
 function _0x2a88(){
+  if(_adminTimer) clearInterval(_adminTimer);
   document.getElementById('admin-screen').style.display='none';
   document.getElementById('login-screen').style.display='block';
   document.getElementById('key-input').value='';
 }
 
-function _0x1f44(){
+function _0x1f44(_msg){
+  if(_sessionTimer) clearInterval(_sessionTimer);
   localStorage.removeItem('_rx_as');
   document.getElementById('main-app').style.display='none';
   document.getElementById('login-screen').style.display='block';
   document.getElementById('key-input').value='';
+  if(_msg){
+    const _e = document.getElementById('login-error');
+    _e.innerText = _msg;
+    _e.style.display = 'block';
+  }
 }
 
-window.addEventListener('DOMContentLoaded',()=>{
+window.addEventListener('DOMContentLoaded', async ()=>{
   const _s=JSON.parse(localStorage.getItem('_rx_as')||'null');
-  if(_s&&Date.now()<_s.expiry){_0x55a1(_s.expiry);}
+  if(_s && Date.now() < _s.expiry){
+    if(_dbBase && _s.key){
+      try {
+        const _rec = await _dbGet(`rpro_keys/${_s.key}`);
+        if(!_rec || _rec.status === "REVOKED" || (_rec.deviceId && _rec.deviceId !== _getDeviceId())){
+          _0x1f44('🚫 ACCESS REVOKED BY ADMIN!');
+          return;
+        }
+        await _dbPatch(`rpro_keys/${_s.key}`, { lastLogin: Date.now() });
+      } catch(_e){}
+    }
+    _0x55a1(_s.expiry, _s.key);
+  }
 });
 
 let _cp='ios',_cg='ff',_lg='';
@@ -880,7 +1291,7 @@ const _id=[
   ["iPhone 13 Pro / Pro Max",1.01,120,"large"],["iPhone 13 / 13 Mini",0.93,60,"compact"],
   ["iPhone 12 / 12 Pro / Max",0.91,60,"medium"],["iPhone 11 / 11 Pro / Max",0.89,60,"medium"],
   ["iPhone XR / XS / XS Max",0.88,60,"medium"],["iPhone X / 8 Plus / 7 Plus",0.85,60,"compact"],
-  ["iPad Pro (120Hz ProMotion)",1.12,120,"tablet"],["iPad Air / iPad Mini",0.97,60,"tablet"]
+  ["iPad (A16 / 11th Gen)",1.00,60,"tablet"],["iPad Pro (120Hz ProMotion)",1.12,120,"tablet"],["iPad Air / iPad Mini",0.97,60,"tablet"]
 ];
 
 const _ad={
