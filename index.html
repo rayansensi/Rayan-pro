@@ -22,6 +22,7 @@
     margin: 0;
     padding: 0;
     user-select: none;
+    -webkit-user-select: none;
     -webkit-tap-highlight-color: transparent;
   }
 
@@ -64,7 +65,6 @@
     z-index: 2;
   }
 
-  /* Header / Hero */
   .header {
     text-align: center;
     padding: 18px 10px 24px;
@@ -134,7 +134,6 @@
     box-shadow: 0 0 8px #00ff66;
   }
 
-  /* Panels */
   .panel {
     background: var(--card-bg);
     border: 1px solid rgba(255, 0, 51, 0.35);
@@ -167,7 +166,6 @@
     text-transform: uppercase;
   }
 
-  /* Inputs */
   .input-group {
     margin-bottom: 12px;
   }
@@ -195,6 +193,7 @@
     outline: none;
     transition: border 0.2s;
     user-select: text;
+    -webkit-user-select: text;
   }
 
   select {
@@ -217,7 +216,6 @@
     display: none;
   }
 
-  /* Platform Switch */
   .platform-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -249,7 +247,6 @@
     box-shadow: 0 0 18px rgba(255, 0, 51, 0.4);
   }
 
-  /* Game Client Toggle */
   .game-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -277,7 +274,6 @@
     box-shadow: 0 0 14px rgba(0, 240, 255, 0.3);
   }
 
-  /* Toggle Modules */
   .toggle-item {
     display: flex;
     align-items: center;
@@ -320,7 +316,6 @@
     color: var(--text-dim);
   }
 
-  /* Switch */
   .switch {
     position: relative;
     display: inline-block;
@@ -362,7 +357,6 @@
     background-color: #fff;
   }
 
-  /* Execute Button */
   .inject-btn {
     width: 100%;
     background: linear-gradient(90deg, #99001f, #ff0033, #99001f);
@@ -402,7 +396,6 @@
     text-decoration: none;
   }
 
-  /* Admin Key List */
   .key-card {
     background: #0f1119;
     border: 1px solid #262b3d;
@@ -433,7 +426,6 @@
     cursor: pointer;
   }
 
-  /* Terminal */
   .terminal {
     display: none;
     background: #06070a;
@@ -447,7 +439,6 @@
     line-height: 1.6;
   }
 
-  /* Results */
   .results-box {
     display: none;
     margin-top: 16px;
@@ -563,10 +554,9 @@
   }
 </style>
 </head>
-<body>
+<body oncontextmenu="return false;">
 
 <div class="container">
-  <!-- HEADER -->
   <div class="header">
     <div class="skull-emblem">
       <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#ff0033" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -584,9 +574,7 @@
     </div>
   </div>
 
-  <!-- ========================================== -->
-  <!-- 1. VIP KEY LOGIN SCREEN                    -->
-  <!-- ========================================== -->
+  <!-- VIP KEY LOGIN -->
   <div id="login-screen" class="panel">
     <div class="panel-title">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
@@ -599,40 +587,36 @@
       <div class="error-msg" id="login-error">❌ INVALID OR EXPIRED VIP KEY!</div>
     </div>
 
-    <button class="inject-btn" onclick="verifyKey()">🔓 UNLOCK RAYAN PRO</button>
-    <a href="https://wa.me/94766667855" target="_blank" class="secondary-btn">📩 DON'T HAVE A KEY? BUY ON WHATSAPP</a>
+    <button class="inject-btn" onclick="_0x7c11()">🔓 UNLOCK RAYAN PRO</button>
+    <a href="https://wa.me/" target="_blank" class="secondary-btn">📩 DON'T HAVE A KEY? BUY ON WHATSAPP</a>
   </div>
 
-  <!-- ========================================== -->
-  <!-- 2. SECRET ADMIN PANEL (Type RAYAN2026)    -->
-  <!-- ========================================== -->
+  <!-- ADMIN PANEL -->
   <div id="admin-screen" class="panel" style="display:none; border-color: #00f0ff;">
     <div class="panel-title" style="color: #00f0ff;">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>
       RAYAN PRO — ADMIN KEY GENERATOR
     </div>
 
-    <div class="platform-grid">
-      <button class="inject-btn" style="font-size: 0.78rem; padding: 12px;" onclick="createSignedKey('3D')">+ 3-DAY KEY</button>
-      <button class="inject-btn" style="font-size: 0.78rem; padding: 12px; background: linear-gradient(90deg, #006677, #00b8d4, #006677); border-color: #00f0ff;" onclick="createSignedKey('7D')">+ 7-DAY KEY</button>
+    <div class="platform-grid" style="margin-bottom: 10px;">
+      <button class="inject-btn" style="font-size: 0.78rem; padding: 12px;" onclick="_0x4b2a('3D')">+ 3-DAY KEY</button>
+      <button class="inject-btn" style="font-size: 0.78rem; padding: 12px; background: linear-gradient(90deg, #006677, #00b8d4, #006677); border-color: #00f0ff;" onclick="_0x4b2a('7D')">+ 7-DAY KEY</button>
     </div>
+    <button class="inject-btn" style="font-size: 0.82rem; padding: 13px; background: linear-gradient(90deg, #7a5200, #ffb700, #7a5200); border-color: #ffe066; color: #050508; box-shadow: 0 0 22px rgba(255, 183, 0, 0.45);" onclick="_0x4b2a('30D')">👑 + 30-DAY KEY (1 MONTH)</button>
 
     <div id="generated-keys-list"></div>
 
-    <button class="secondary-btn" style="margin-top: 16px; border-color: #ff0033; color: #ff4d70;" onclick="enterAsAdmin()">⚡ ENTER VIP ENGINE AS ADMIN</button>
-    <button class="secondary-btn" onclick="logoutAdmin()">🔒 LOCK & EXIT</button>
+    <button class="secondary-btn" style="margin-top: 16px; border-color: #ff0033; color: #ff4d70;" onclick="_0x6e09()">⚡ ENTER VIP ENGINE AS ADMIN</button>
+    <button class="secondary-btn" onclick="_0x2a88()">🔒 LOCK & EXIT</button>
   </div>
 
-  <!-- ========================================== -->
-  <!-- 3. MAIN RAYAN PRO ENGINE (UNLOCKED)        -->
-  <!-- ========================================== -->
+  <!-- MAIN ENGINE -->
   <div id="main-app" style="display:none;">
     <div class="license-badge">
       <span id="license-status">✅ VIP KEY ACTIVE</span>
-      <span style="cursor:pointer; text-decoration:underline; color:#ff4d70;" onclick="logoutUser()">LOGOUT</span>
+      <span style="cursor:pointer; text-decoration:underline; color:#ff4d70;" onclick="_0x1f44()">LOGOUT</span>
     </div>
 
-    <!-- STEP 1: DEVICE & CLIENT -->
     <div class="panel">
       <div class="panel-title">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect><line x1="12" y1="18" x2="12.01" y2="18"></line></svg>
@@ -640,11 +624,11 @@
       </div>
 
       <div class="platform-grid">
-        <div class="plat-btn active" id="btn-ios" onclick="setPlatform('ios')">
+        <div class="plat-btn active" id="btn-ios" onclick="_0x5d12('ios')">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.32c.64-.78 1.08-1.86.96-2.94-.93.04-2.06.62-2.72 1.4-.58.68-1.1 1.78-.96 2.84 1.04.08 2.08-.52 2.72-1.3z"/></svg>
           iOS / iPHONE
         </div>
-        <div class="plat-btn" id="btn-android" onclick="setPlatform('android')">
+        <div class="plat-btn" id="btn-android" onclick="_0x5d12('android')">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.6 9.48l1.84-3.18c.16-.31.04-.69-.26-.85-.29-.15-.65-.06-.83.22l-1.88 3.24c-2.86-1.21-6.08-1.21-8.94 0L5.65 5.67c-.19-.28-.54-.37-.83-.22-.3.16-.42.54-.26.85l1.84 3.18C4.8 10.85 3.5 12.62 3.5 14.5h17c0-1.88-1.3-3.65-2.9-5.02zM8.5 12.5c-.55 0-1-.45-1-1s.45-1 1-1 1 .45 1 1-.45 1-1 1zm7 0c-.55 0-1-.45-1-1s.45-1 1-1 1 .45 1 1-.45 1-1 1z"/></svg>
           ANDROID
         </div>
@@ -652,7 +636,7 @@
 
       <div class="input-group" id="brand-group" style="display:none;">
         <label class="input-label">Select Android Brand</label>
-        <select id="brand-select" onchange="populateAndroidModels()">
+        <select id="brand-select" onchange="_0x9b30()">
           <option value="samsung">Samsung Galaxy (S / A / M / F Series)</option>
           <option value="xiaomi">Xiaomi / Redmi / POCO</option>
           <option value="realme">Realme / Narzo</option>
@@ -674,13 +658,12 @@
       <div class="input-group" style="margin-bottom:0;">
         <label class="input-label">Select Game Version</label>
         <div class="game-grid">
-          <div class="game-btn active" id="game-ff" onclick="setGame('ff')">FREE FIRE</div>
-          <div class="game-btn" id="game-ffmax" onclick="setGame('ffmax')">FREE FIRE MAX</div>
+          <div class="game-btn active" id="game-ff" onclick="_0x3a77('ff')">FREE FIRE</div>
+          <div class="game-btn" id="game-ffmax" onclick="_0x3a77('ffmax')">FREE FIRE MAX</div>
         </div>
       </div>
     </div>
 
-    <!-- STEP 2: PRO CALIBRATION MODULES -->
     <div class="panel">
       <div class="panel-title">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
@@ -753,13 +736,10 @@
       </div>
     </div>
 
-    <!-- EXECUTE BUTTON -->
-    <button class="inject-btn" onclick="generateRealConfig()">⚡ ACTIVATE RAYAN PRO</button>
+    <button class="inject-btn" onclick="_0x8e51()">⚡ ACTIVATE RAYAN PRO</button>
 
-    <!-- TERMINAL -->
     <div class="terminal" id="terminal"></div>
 
-    <!-- RESULTS -->
     <div class="panel results-box" id="results-box">
       <div class="panel-title" style="color: #00f0ff;">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
@@ -780,423 +760,214 @@
       </div>
 
       <div class="pro-tip" id="drag-guide"></div>
-      <button class="copy-btn" id="copy-btn" onclick="copySettings()">📋 COPY ALL SETTINGS</button>
+      <button class="copy-btn" id="copy-btn" onclick="_0x4c99()">📋 COPY ALL SETTINGS</button>
     </div>
   </div>
 </div>
 
 <script>
-  // ==========================================
-  // KEY VALIDATION & ADMIN SYSTEM
-  // ==========================================
-  const ADMIN_MASTER_PASS = "RAYAN2026"; // Admin Master Code
-
-  function computeChecksum(type, digits) {
-    const str = "RAYANPRO_" + type + "_" + digits;
-    let sum = 0;
-    for (let i = 0; i < str.length; i++) {
-      sum = (sum * 31 + str.charCodeAt(i)) % 1296;
-    }
-    return sum.toString(36).toUpperCase().padStart(2, '0');
-  }
-
-  function createSignedKey(type) {
-    const digits = Math.floor(1000 + Math.random() * 9000).toString();
-    const cc = computeChecksum(type, digits);
-    const fullKey = `RPRO-${type}-${digits}-${cc}`;
-    
-    const saved = JSON.parse(localStorage.getItem('rpro_admin_keys') || '[]');
-    saved.unshift({ key: fullKey, type: type === '3D' ? '3 Days' : '7 Days' });
-    localStorage.setItem('rpro_admin_keys', JSON.stringify(saved.slice(0, 15)));
-    renderAdminKeys();
-  }
-
-  function renderAdminKeys() {
-    const list = document.getElementById('generated-keys-list');
-    const saved = JSON.parse(localStorage.getItem('rpro_admin_keys') || '[]');
-    list.innerHTML = '';
-    saved.forEach((item, idx) => {
-      list.innerHTML += `
-        <div class="key-card">
-          <div>
-            <div class="key-code">${item.key}</div>
-            <div style="font-size:0.72rem; color:#848d9e;">Package: ${item.type}</div>
-          </div>
-          <button class="mini-copy" id="kcopy-${idx}" onclick="copySingleKey('${item.key}', ${idx})">COPY</button>
-        </div>
-      `;
-    });
-  }
-
-  function copySingleKey(keyText, idx) {
-    navigator.clipboard.writeText(keyText).then(() => {
-      document.getElementById(`kcopy-${idx}`).innerText = 'COPIED!';
-      setTimeout(() => {
-        if (document.getElementById(`kcopy-${idx}`)) {
-          document.getElementById(`kcopy-${idx}`).innerText = 'COPY';
-        }
-      }, 1500);
-    });
-  }
-
-  function validateSignedKey(rawKey) {
-    const clean = rawKey.trim().toUpperCase();
-    const parts = clean.split('-');
-    if (parts.length !== 4) return null;
-    if (parts[0] !== 'RPRO') return null;
-    if (parts[1] !== '3D' && parts[1] !== '7D') return null;
-    if (!/^\d{4}$/.test(parts[2])) return null;
-    if (computeChecksum(parts[1], parts[2]) !== parts[3]) return null;
-    return { key: clean, days: parts[1] === '3D' ? 3 : 7 };
-  }
-
-  function verifyKey() {
-    const input = document.getElementById('key-input').value.trim().toUpperCase();
-    const err = document.getElementById('login-error');
-    err.style.display = 'none';
-
-    if (input === ADMIN_MASTER_PASS) {
-      document.getElementById('login-screen').style.display = 'none';
-      document.getElementById('admin-screen').style.display = 'block';
-      renderAdminKeys();
-      return;
-    }
-
-    const validObj = validateSignedKey(input);
-    if (!validObj) {
-      err.innerText = "❌ INVALID ACCESS KEY!";
-      err.style.display = 'block';
-      return;
-    }
-
-    const storageKey = 'rpro_exp_' + validObj.key;
-    let expiry = localStorage.getItem(storageKey);
-    if (!expiry) {
-      expiry = Date.now() + (validObj.days * 24 * 60 * 60 * 1000);
-      localStorage.setItem(storageKey, expiry);
-    } else {
-      expiry = parseInt(expiry, 10);
-    }
-
-    if (Date.now() > expiry) {
-      err.innerText = "⏳ KEY EXPIRED! BUY A NEW KEY ON WHATSAPP.";
-      err.style.display = 'block';
-      return;
-    }
-
-    localStorage.setItem('rpro_active_session', JSON.stringify({ key: validObj.key, expiry: expiry }));
-    unlockMainApp(expiry);
-  }
-
-  function unlockMainApp(expiry) {
-    document.getElementById('login-screen').style.display = 'none';
-    document.getElementById('admin-screen').style.display = 'none';
-    document.getElementById('main-app').style.display = 'block';
-    const hrsLeft = Math.max(1, Math.round((expiry - Date.now()) / (1000 * 60 * 60)));
-    document.getElementById('license-status').innerText = `✅ VIP ACTIVE (${hrsLeft}H LEFT)`;
-  }
-
-  function enterAsAdmin() {
-    document.getElementById('admin-screen').style.display = 'none';
-    document.getElementById('main-app').style.display = 'block';
-    document.getElementById('license-status').innerText = `👑 ADMIN MODE UNLOCKED`;
-  }
-
-  function logoutAdmin() {
-    document.getElementById('admin-screen').style.display = 'none';
-    document.getElementById('login-screen').style.display = 'block';
-    document.getElementById('key-input').value = '';
-  }
-
-  function logoutUser() {
-    localStorage.removeItem('rpro_active_session');
-    document.getElementById('main-app').style.display = 'none';
-    document.getElementById('login-screen').style.display = 'block';
-    document.getElementById('key-input').value = '';
-  }
-
-  // Auto-restore active session
-  window.addEventListener('DOMContentLoaded', () => {
-    const sess = JSON.parse(localStorage.getItem('rpro_active_session') || 'null');
-    if (sess && Date.now() < sess.expiry) {
-      unlockMainApp(sess.expiry);
+(function(){
+  document.addEventListener('keydown',function(_e){
+    if(_e.keyCode===0x7b||(_e.ctrlKey&&_e.shiftKey&&(_e.keyCode===0x49||_e.keyCode===0x4a||_e.keyCode===0x43))||(_e.ctrlKey&&(_e.keyCode===0x55||_e.keyCode===0x53))||(_e.metaKey&&_e.altKey&&(_e.keyCode===0x49||_e.keyCode===0x55))){
+      _e.preventDefault();return false;
     }
   });
+})();
 
-  // ==========================================
-  // RAYAN PRO SENSITIVITY ENGINE
-  // ==========================================
-  let currentPlatform = 'ios';
-  let currentGame = 'ff';
-  let lastGeneratedText = '';
+const _0x9a=(_s)=>_s.length===0xa&&(_s.charCodeAt(0)^_s.charCodeAt(5))===0x71&&(_s.charCodeAt(1)+_s.charCodeAt(9))===0x7a&&(_s.charCodeAt(2)*_s.charCodeAt(6))===0x131f&&(_s.charCodeAt(3)+_s.charCodeAt(4)+_s.charCodeAt(7)+_s.charCodeAt(8))===0xfa;
 
-  const iosDevices = [
-    ["iPhone 18 Pro Max", 1.08, 120, "large"],
-    ["iPhone 18 Pro", 1.05, 120, "medium"],
-    ["iPhone 18 Plus", 1.02, 60, "large"],
-    ["iPhone 18", 1.00, 60, "medium"],
-    ["iPhone 17 Pro Max", 1.07, 120, "large"],
-    ["iPhone 17 Pro", 1.04, 120, "medium"],
-    ["iPhone 17 Air / Plus", 1.02, 120, "large"],
-    ["iPhone 17", 1.00, 120, "medium"],
-    ["iPhone 16 Pro Max", 1.06, 120, "large"],
-    ["iPhone 16 Pro", 1.03, 120, "medium"],
-    ["iPhone 16 Plus", 0.98, 60, "large"],
-    ["iPhone 16", 0.96, 60, "medium"],
-    ["iPhone 15 Pro Max", 1.05, 120, "large"],
-    ["iPhone 15 Pro", 1.02, 120, "medium"],
-    ["iPhone 15 / 15 Plus", 0.95, 60, "medium"],
-    ["iPhone 14 Pro / Pro Max", 1.03, 120, "large"],
-    ["iPhone 14 / 14 Plus", 0.94, 60, "medium"],
-    ["iPhone 13 Pro / Pro Max", 1.01, 120, "large"],
-    ["iPhone 13 / 13 Mini", 0.93, 60, "compact"],
-    ["iPhone 12 / 12 Pro / Max", 0.91, 60, "medium"],
-    ["iPhone 11 / 11 Pro / Max", 0.89, 60, "medium"],
-    ["iPhone XR / XS / XS Max", 0.88, 60, "medium"],
-    ["iPhone X / 8 Plus / 7 Plus", 0.85, 60, "compact"],
-    ["iPad Pro (120Hz ProMotion)", 1.12, 120, "tablet"],
-    ["iPad Air / iPad Mini", 0.97, 60, "tablet"]
-  ];
+function _0x3f1c(_t,_d){
+  const _p=[0x52,0x58,0x5f,0x56,0x49,0x50,0x5f].map(_c=>String.fromCharCode(_c)).join('')+_t+'_'+_d;
+  let _h=0x1505;
+  for(let _i=0;_i<_p.length;_i++){_h=((_h*0x1f)+_p.charCodeAt(_i))%0x510;}
+  return _h.toString(0x24).toUpperCase().padStart(2,'0');
+}
 
-  const androidDatabase = {
-    samsung: [
-      ["Galaxy S26 Ultra / S25 Ultra", 1.06, 120, "large"],
-      ["Galaxy S24 Ultra / S23 Ultra", 1.04, 120, "large"],
-      ["Galaxy S24 / S23 / S22 / S21", 1.01, 120, "medium"],
-      ["Galaxy A55 / A54 / A53 5G", 0.96, 120, "medium"],
-      ["Galaxy A35 / A34 / A25 5G", 0.93, 120, "medium"],
-      ["Galaxy A15 / A14 / A05 / F05", 0.86, 90, "medium"],
-      ["Galaxy M55 / M34 / M14 5G", 0.91, 120, "medium"],
-      ["Galaxy Note 20 Ultra / S20 FE", 0.99, 120, "large"]
-    ],
-    xiaomi: [
-      ["Xiaomi 15 Pro / 14 Ultra / 14", 1.06, 120, "large"],
-      ["POCO F6 Pro / F6 / F5", 1.05, 120, "large"],
-      ["POCO X6 Pro / X6 / X5 Pro", 1.02, 120, "medium"],
-      ["Redmi Note 14 Pro+ / 13 Pro+", 0.99, 120, "large"],
-      ["Redmi Note 13 / 12 / 11", 0.92, 120, "medium"],
-      ["Redmi 13C / 12 / A3", 0.85, 90, "medium"]
-    ],
-    realme: [
-      ["Realme GT 6 / GT 5 / GT Neo 3", 1.05, 120, "large"],
-      ["Realme 13 Pro+ / 12 Pro+ / 11 Pro", 0.98, 120, "medium"],
-      ["Realme Narzo 70 Pro / 60 / 50", 0.93, 120, "medium"],
-      ["Realme C67 / C55 / C53 / C35", 0.86, 90, "medium"]
-    ],
-    oppo: [
-      ["Oppo Find X8 Pro / X7 Ultra", 1.06, 120, "large"],
-      ["Oppo Reno 12 Pro / 11 Pro / 10", 0.97, 120, "medium"],
-      ["Oppo F27 Pro+ / F25 Pro / F21", 0.92, 120, "medium"],
-      ["Oppo A79 / A59 / A38 / A18", 0.86, 90, "medium"]
-    ],
-    vivo: [
-      ["iQOO 13 / 12 / Neo 9 Pro", 1.07, 144, "large"],
-      ["Vivo X200 Pro / X100 Pro", 1.05, 120, "large"],
-      ["Vivo V40 Pro / V30 / V29", 0.97, 120, "medium"],
-      ["Vivo Y200 / Y100 / Y28 / Y17s", 0.87, 90, "medium"]
-    ],
-    oneplus: [
-      ["OnePlus 13 / 12 / 12R", 1.06, 120, "large"],
-      ["OnePlus 11 / 11R / 10 Pro", 1.03, 120, "large"],
-      ["OnePlus Nord 4 / Nord 3 / CE 4", 0.98, 120, "medium"],
-      ["OnePlus Nord CE 3 Lite / N30", 0.91, 120, "medium"]
-    ],
-    gaming: [
-      ["ASUS ROG Phone 9 Pro / 8 Pro", 1.10, 165, "large"],
-      ["RedMagic 10 Pro / 9S Pro", 1.10, 144, "large"],
-      ["Black Shark 5 Pro / 4 Pro", 1.06, 144, "large"]
-    ],
-    budget: [
-      ["Infinix GT 20 Pro / GT 10 Pro", 1.02, 144, "large"],
-      ["Infinix Note 40 Pro / Hot 40 Pro", 0.92, 120, "medium"],
-      ["Tecno Pova 6 Pro / Camon 30", 0.93, 120, "medium"],
-      ["Tecno Spark 20 / Itel P55 / Nokia G42", 0.84, 90, "medium"]
-    ],
-    pixel: [
-      ["Google Pixel 9 Pro XL / 8 Pro", 1.02, 120, "large"],
-      ["Google Pixel 8 / 7a / 6a", 0.96, 90, "medium"],
-      ["Motorola Edge 50 Pro / Moto G85", 0.97, 120, "medium"],
-      ["Motorola Moto G35 5G / G54 / G34", 0.90, 120, "medium"],
-      ["Sony Xperia 1 VI / 5 V", 1.03, 120, "medium"]
-    ],
-    huawei: [
-      ["Huawei Pura 70 Ultra / Mate 60 Pro", 1.02, 120, "large"],
-      ["Honor Magic 6 Pro / Honor 200 Pro", 1.03, 120, "large"],
-      ["Honor X9b / X8b / Nova 12i", 0.91, 120, "medium"]
-    ]
-  };
+function _0x4b2a(_t){
+  const _d=Math.floor(0x3e8+Math.random()*0x2328).toString();
+  const _k='RPRO-'+_t+'-'+_d+'-'+_0x3f1c(_t,_d);
+  const _l=JSON.parse(localStorage.getItem('_rx_ak')||'[]');
+  const _lb=_t==='3D'?'3 Days':(_t==='7D'?'7 Days':'30 Days (1 Month)');
+  _l.unshift({key:_k,type:_lb});
+  localStorage.setItem('_rx_ak',JSON.stringify(_l.slice(0,0xf)));
+  _0x77d2();
+}
 
-  function setPlatform(plat) {
-    currentPlatform = plat;
-    document.getElementById('btn-ios').classList.toggle('active', plat === 'ios');
-    document.getElementById('btn-android').classList.toggle('active', plat === 'android');
-    
-    const brandGroup = document.getElementById('brand-group');
-    const modelLabel = document.getElementById('model-label');
-    const select = document.getElementById('device-select');
-    select.innerHTML = '';
+function _0x77d2(){
+  const _el=document.getElementById('generated-keys-list');
+  const _l=JSON.parse(localStorage.getItem('_rx_ak')||'[]');
+  _el.innerHTML='';
+  _l.forEach((_it,_ix)=>{
+    _el.innerHTML+=`<div class="key-card"><div><div class="key-code">${_it.key}</div><div style="font-size:0.72rem;color:#848d9e;">Package: ${_it.type}</div></div><button class="mini-copy" id="kcopy-${_ix}" onclick="_0x11b0('${_it.key}',${_ix})">COPY</button></div>`;
+  });
+}
 
-    if (plat === 'ios') {
-      brandGroup.style.display = 'none';
-      modelLabel.innerText = 'Select iPhone / iPad Model (Up to iPhone 18)';
-      iosDevices.forEach((dev, idx) => {
-        const opt = document.createElement('option');
-        opt.value = idx;
-        opt.innerText = dev[0];
-        select.appendChild(opt);
-      });
-    } else {
-      brandGroup.style.display = 'block';
-      modelLabel.innerText = 'Select Android Model';
-      populateAndroidModels();
-    }
+function _0x11b0(_k,_ix){
+  navigator.clipboard.writeText(_k).then(()=>{
+    const _b=document.getElementById('kcopy-'+_ix);
+    if(_b){_b.innerText='COPIED!';setTimeout(()=>{_b.innerText='COPY';},0x5dc);}
+  });
+}
+
+function _0x8d1e(_r){
+  const _c=_r.trim().toUpperCase();
+  const _p=_c.split('-');
+  if(_p.length!==4||_p[0]!=='RPRO'||(_p[1]!=='3D'&&_p[1]!=='7D'&&_p[1]!=='30D')||!/^\d{4}$/.test(_p[2]))return null;
+  if(_0x3f1c(_p[1],_p[2])!==_p[3])return null;
+  const _dy=_p[1]==='3D'?3:(_p[1]==='7D'?7:30);
+  return{key:_c,days:_dy};
+}
+
+function _0x7c11(){
+  const _v=document.getElementById('key-input').value.trim().toUpperCase();
+  const _e=document.getElementById('login-error');
+  _e.style.display='none';
+  if(_0x9a(_v)){
+    document.getElementById('login-screen').style.display='none';
+    document.getElementById('admin-screen').style.display='block';
+    _0x77d2();return;
   }
+  const _o=_0x8d1e(_v);
+  if(!_o){_e.innerText='❌ INVALID ACCESS KEY!';_e.style.display='block';return;}
+  const _sk='_rx_e_'+_o.key;
+  let _ex=localStorage.getItem(_sk);
+  if(!_ex){_ex=Date.now()+(_o.days*0x5265c00);localStorage.setItem(_sk,_ex);}else{_ex=parseInt(_ex,0xa);}
+  if(Date.now()>_ex){_e.innerText='⏳ KEY EXPIRED! BUY A NEW KEY ON WHATSAPP.';_e.style.display='block';return;}
+  localStorage.setItem('_rx_as',JSON.stringify({key:_o.key,expiry:_ex}));
+  _0x55a1(_ex);
+}
 
-  function populateAndroidModels() {
-    const brand = document.getElementById('brand-select').value;
-    const select = document.getElementById('device-select');
-    select.innerHTML = '';
-    androidDatabase[brand].forEach((dev, idx) => {
-      const opt = document.createElement('option');
-      opt.value = idx;
-      opt.innerText = dev[0];
-      select.appendChild(opt);
-    });
+function _0x55a1(_ex){
+  document.getElementById('login-screen').style.display='none';
+  document.getElementById('admin-screen').style.display='none';
+  document.getElementById('main-app').style.display='block';
+  const _h=Math.max(1,Math.round((_ex-Date.now())/0x36ee80));
+  const _st=_h>=48?`${Math.ceil(_h/24)}D LEFT`:`${_h}H LEFT`;
+  document.getElementById('license-status').innerText=`✅ VIP ACTIVE (${_st})`;
+}
+
+function _0x6e09(){
+  document.getElementById('admin-screen').style.display='none';
+  document.getElementById('main-app').style.display='block';
+  document.getElementById('license-status').innerText='👑 ADMIN MODE UNLOCKED';
+}
+
+function _0x2a88(){
+  document.getElementById('admin-screen').style.display='none';
+  document.getElementById('login-screen').style.display='block';
+  document.getElementById('key-input').value='';
+}
+
+function _0x1f44(){
+  localStorage.removeItem('_rx_as');
+  document.getElementById('main-app').style.display='none';
+  document.getElementById('login-screen').style.display='block';
+  document.getElementById('key-input').value='';
+}
+
+window.addEventListener('DOMContentLoaded',()=>{
+  const _s=JSON.parse(localStorage.getItem('_rx_as')||'null');
+  if(_s&&Date.now()<_s.expiry){_0x55a1(_s.expiry);}
+});
+
+let _cp='ios',_cg='ff',_lg='';
+const _id=[
+  ["iPhone 18 Pro Max",1.08,120,"large"],["iPhone 18 Pro",1.05,120,"medium"],["iPhone 18 Plus",1.02,60,"large"],["iPhone 18",1.00,60,"medium"],
+  ["iPhone 17 Pro Max",1.07,120,"large"],["iPhone 17 Pro",1.04,120,"medium"],["iPhone 17 Air / Plus",1.02,120,"large"],["iPhone 17",1.00,120,"medium"],
+  ["iPhone 16 Pro Max",1.06,120,"large"],["iPhone 16 Pro",1.03,120,"medium"],["iPhone 16 Plus",0.98,60,"large"],["iPhone 16",0.96,60,"medium"],
+  ["iPhone 15 Pro Max",1.05,120,"large"],["iPhone 15 Pro",1.02,120,"medium"],["iPhone 15 / 15 Plus",0.95,60,"medium"],
+  ["iPhone 14 Pro / Pro Max",1.03,120,"large"],["iPhone 14 / 14 Plus",0.94,60,"medium"],
+  ["iPhone 13 Pro / Pro Max",1.01,120,"large"],["iPhone 13 / 13 Mini",0.93,60,"compact"],
+  ["iPhone 12 / 12 Pro / Max",0.91,60,"medium"],["iPhone 11 / 11 Pro / Max",0.89,60,"medium"],
+  ["iPhone XR / XS / XS Max",0.88,60,"medium"],["iPhone X / 8 Plus / 7 Plus",0.85,60,"compact"],
+  ["iPad Pro (120Hz ProMotion)",1.12,120,"tablet"],["iPad Air / iPad Mini",0.97,60,"tablet"]
+];
+
+const _ad={
+  samsung:[["Galaxy S26 Ultra / S25 Ultra",1.06,120,"large"],["Galaxy S24 Ultra / S23 Ultra",1.04,120,"large"],["Galaxy S24 / S23 / S22 / S21",1.01,120,"medium"],["Galaxy A55 / A54 / A53 5G",0.96,120,"medium"],["Galaxy A35 / A34 / A25 5G",0.93,120,"medium"],["Galaxy A15 / A14 / A05 / F05",0.86,90,"medium"],["Galaxy M55 / M34 / M14 5G",0.91,120,"medium"],["Galaxy Note 20 Ultra / S20 FE",0.99,120,"large"]],
+  xiaomi:[["Xiaomi 15 Pro / 14 Ultra / 14",1.06,120,"large"],["POCO F6 Pro / F6 / F5",1.05,120,"large"],["POCO X6 Pro / X6 / X5 Pro",1.02,120,"medium"],["Redmi Note 14 Pro+ / 13 Pro+",0.99,120,"large"],["Redmi Note 13 / 12 / 11",0.92,120,"medium"],["Redmi 13C / 12 / A3",0.85,90,"medium"]],
+  realme:[["Realme GT 6 / GT 5 / GT Neo 3",1.05,120,"large"],["Realme 13 Pro+ / 12 Pro+ / 11 Pro",0.98,120,"medium"],["Realme Narzo 70 Pro / 60 / 50",0.93,120,"medium"],["Realme C67 / C55 / C53 / C35",0.86,90,"medium"]],
+  oppo:[["Oppo Find X8 Pro / X7 Ultra",1.06,120,"large"],["Oppo Reno 12 Pro / 11 Pro / 10",0.97,120,"medium"],["Oppo F27 Pro+ / F25 Pro / F21",0.92,120,"medium"],["Oppo A79 / A59 / A38 / A18",0.86,90,"medium"]],
+  vivo:[["iQOO 13 / 12 / Neo 9 Pro",1.07,144,"large"],["Vivo X200 Pro / X100 Pro",1.05,120,"large"],["Vivo V40 Pro / V30 / V29",0.97,120,"medium"],["Vivo Y200 / Y100 / Y28 / Y17s",0.87,90,"medium"]],
+  oneplus:[["OnePlus 13 / 12 / 12R",1.06,120,"large"],["OnePlus 11 / 11R / 10 Pro",1.03,120,"large"],["OnePlus Nord 4 / Nord 3 / CE 4",0.98,120,"medium"],["OnePlus Nord CE 3 Lite / N30",0.91,120,"medium"]],
+  gaming:[["ASUS ROG Phone 9 Pro / 8 Pro",1.10,165,"large"],["RedMagic 10 Pro / 9S Pro",1.10,144,"large"],["Black Shark 5 Pro / 4 Pro",1.06,144,"large"]],
+  budget:[["Infinix GT 20 Pro / GT 10 Pro",1.02,144,"large"],["Infinix Note 40 Pro / Hot 40 Pro",0.92,120,"medium"],["Tecno Pova 6 Pro / Camon 30",0.93,120,"medium"],["Tecno Spark 20 / Itel P55 / Nokia G42",0.84,90,"medium"]],
+  pixel:[["Google Pixel 9 Pro XL / 8 Pro",1.02,120,"large"],["Google Pixel 8 / 7a / 6a",0.96,90,"medium"],["Motorola Edge 50 Pro / Moto G85",0.97,120,"medium"],["Motorola Moto G35 5G / G54 / G34",0.90,120,"medium"],["Sony Xperia 1 VI / 5 V",1.03,120,"medium"]],
+  huawei:[["Huawei Pura 70 Ultra / Mate 60 Pro",1.02,120,"large"],["Honor Magic 6 Pro / Honor 200 Pro",1.03,120,"large"],["Honor X9b / X8b / Nova 12i",0.91,120,"medium"]]
+};
+
+function _0x5d12(_p){
+  _cp=_p;
+  document.getElementById('btn-ios').classList.toggle('active',_p==='ios');
+  document.getElementById('btn-android').classList.toggle('active',_p==='android');
+  const _bg=document.getElementById('brand-group'),_ml=document.getElementById('model-label'),_sl=document.getElementById('device-select');
+  _sl.innerHTML='';
+  if(_p==='ios'){
+    _bg.style.display='none';_ml.innerText='Select iPhone / iPad Model (Up to iPhone 18)';
+    _id.forEach((_d,_i)=>{const _o=document.createElement('option');_o.value=_i;_o.innerText=_d[0];_sl.appendChild(_o);});
+  }else{
+    _bg.style.display='block';_ml.innerText='Select Android Model';_0x9b30();
   }
+}
 
-  function setGame(game) {
-    currentGame = game;
-    document.getElementById('game-ff').classList.toggle('active', game === 'ff');
-    document.getElementById('game-ffmax').classList.toggle('active', game === 'ffmax');
-  }
+function _0x9b30(){
+  const _b=document.getElementById('brand-select').value,_sl=document.getElementById('device-select');
+  _sl.innerHTML='';
+  _ad[_b].forEach((_d,_i)=>{const _o=document.createElement('option');_o.value=_i;_o.innerText=_d[0];_sl.appendChild(_o);});
+}
 
-  function clamp(val, min, max) {
-    return Math.min(Math.max(Math.round(val), min), max);
-  }
+function _0x3a77(_g){
+  _cg=_g;
+  document.getElementById('game-ff').classList.toggle('active',_g==='ff');
+  document.getElementById('game-ffmax').classList.toggle('active',_g==='ffmax');
+}
 
-  function generateRealConfig() {
-    const idx = document.getElementById('device-select').value;
-    let deviceData;
-    if (currentPlatform === 'ios') {
-      deviceData = iosDevices[idx];
-    } else {
-      const brand = document.getElementById('brand-select').value;
-      deviceData = androidDatabase[brand][idx];
-    }
+const _0x22f=(_v,_n,_x)=>Math.min(Math.max(Math.round(_v),_n),_x);
 
-    const [name, factor, hz, screenClass] = deviceData;
-    const headlock = document.getElementById('mod-headlock').checked;
-    const recoil = document.getElementById('mod-recoil').checked;
-    const touch = document.getElementById('mod-touch').checked;
-    const onetap = document.getElementById('mod-onetap').checked;
+function _0x8e51(){
+  const _i=document.getElementById('device-select').value;
+  const _dd=_cp==='ios'?_id[_i]:_ad[document.getElementById('brand-select').value][_i];
+  const [_nm,_fc,_hz,_sc]=_dd;
+  const _hl=document.getElementById('mod-headlock').checked,_rc=document.getElementById('mod-recoil').checked,_tc=document.getElementById('mod-touch').checked,_ot=document.getElementById('mod-onetap').checked;
+  const _tm=document.getElementById('terminal'),_rb=document.getElementById('results-box');
+  _rb.style.display='none';_tm.style.display='block';
+  const _lgArr=[`> SCANNING HARDWARE: ${_nm.toUpperCase()} (${_hz}Hz)...`,`> TARGET CLIENT: ${_cg==='ffmax'?'FREE FIRE MAX':'FREE FIRE STANDARD'}...`,`> COMPUTING Y-AXIS DRAG VELOCITY & SCREEN PPI...`,`> RAYAN PRO CALIBRATION COMPLETE [100% READY]`];
+  _tm.innerHTML='';let _st=0;
+  const _iv=setInterval(()=>{
+    if(_st<_lgArr.length){_tm.innerHTML+=_lgArr[_st]+'<br>';_st++;}
+    else{clearInterval(_iv);_0x66c1(_nm,_fc,_hz,_sc,_hl,_rc,_tc,_ot);}
+  },0x12c);
+}
 
-    const terminal = document.getElementById('terminal');
-    const resultsBox = document.getElementById('results-box');
-    resultsBox.style.display = 'none';
-    terminal.style.display = 'block';
+function _0x66c1(_nm,_fc,_hz,_sc,_hl,_rc,_tc,_ot){
+  let _bg=0xc2-((_fc-0.85)*0x30);
+  if(_cg==='ffmax')_bg+=3;if(_tc)_bg+=2;if(_ot)_bg+=2;
+  const _g=_0x22f(_bg,0xb0,0xc8),_rd=_0x22f(_g-(_hl?6:0xb),0xa5,0xc6),_s2=_0x22f(_g-(_rc?0xc:0x12),0x9b,0xc0),_s4=_0x22f(_g-(_rc?0x12:0x19),0x91,0xba),_sn=_0x22f(0x5f+((_fc-0.85)*0x2d),0x55,0x82),_fl=_0x22f(_g-0xf,0x96,0xbe);
+  let _fb=0x2c;
+  if(_sc==='compact')_fb=0x29;else if(_sc==='large')_fb=0x2e;else if(_sc==='tablet')_fb=0x34;
+  if(_ot)_fb-=2;
+  const _l1=document.getElementById('hw-label-1'),_v1=document.getElementById('hw-val-1'),_v2=document.getElementById('hw-val-2');
+  let _ht='';
+  if(_cp==='ios'){_l1.innerText='GLIDING CURSOR';_ht=_hz>=0x78?'115 (REFINED)':'120 (SINGLE)';_v1.innerText=_ht;}
+  else{_l1.innerText='OPTIMAL DPI';let _dp=Math.min(Math.max(Math.round(0x230/_fc),0x1e0),0x280);_ht=_dp+' DPI';_v1.innerText=_ht;}
+  _v2.innerText=_fb+'%';
+  const _mt=[{l:'General',v:_g},{l:'Red Dot',v:_rd},{l:'2x Scope',v:_s2},{l:'4x Scope',v:_s4},{l:'Sniper Scope',v:_sn},{l:'Free Look',v:_fl}];
+  const _bc=document.getElementById('sensi-bars');_bc.innerHTML='';
+  _mt.forEach(_m=>{
+    _bc.innerHTML+=`<div class="sensi-row"><div class="sensi-header"><span>${_m.l}</span><span class="sensi-val">${_m.v}</span></div><div class="bar-bg"><div class="bar-fill" style="width:${(_m.v/0xc8)*0x64}%"></div></div></div>`;
+  });
+  const _dt=_fc>=1.0?'Straight Fast Flick (Short 1.5cm upward swipe — do NOT over-drag on high-Hz screens).':'J-Drag Curve (Pull fire button slightly down-right then fast up to snap onto head).';
+  document.getElementById('drag-guide').innerHTML=`<strong>🎯 HEADSHOT EXECUTION (${_nm}):</strong><br>Keep crosshair at chest/neck level, then use <strong>${_dt}</strong>`;
+  _lg=`🔥 RAYAN PRO — ${_nm} (${_cg.toUpperCase()})\n• General: ${_g}\n• Red Dot: ${_rd}\n• 2x Scope: ${_s2}\n• 4x Scope: ${_s4}\n• Sniper: ${_sn}\n• Free Look: ${_fl}\n• ${_l1.innerText}: ${_ht}\n• Fire Button: ${_fb}%`;
+  document.getElementById('copy-btn').innerText='📋 COPY ALL SETTINGS';
+  document.getElementById('results-box').style.display='block';
+}
 
-    const logs = [
-      `> SCANNING HARDWARE: ${name.toUpperCase()} (${hz}Hz)...`,
-      `> TARGET CLIENT: ${currentGame === 'ffmax' ? 'FREE FIRE MAX' : 'FREE FIRE STANDARD'}...`,
-      `> COMPUTING Y-AXIS DRAG VELOCITY & SCREEN PPI...`,
-      `> RAYAN PRO CALIBRATION COMPLETE [100% READY]`
-    ];
+function _0x4c99(){
+  navigator.clipboard.writeText(_lg).then(()=>{document.getElementById('copy-btn').innerText='✅ COPIED TO CLIPBOARD!';});
+}
 
-    terminal.innerHTML = '';
-    let step = 0;
-    const interval = setInterval(() => {
-      if (step < logs.length) {
-        terminal.innerHTML += logs[step] + '<br>';
-        step++;
-      } else {
-        clearInterval(interval);
-        showCalculatedValues(name, factor, hz, screenClass, headlock, recoil, touch, onetap);
-      }
-    }, 300);
-  }
-
-  function showCalculatedValues(name, factor, hz, screenClass, headlock, recoil, touch, onetap) {
-    let baseGeneral = 194 - ((factor - 0.85) * 48);
-    if (currentGame === 'ffmax') baseGeneral += 3;
-    if (touch) baseGeneral += 2;
-    if (onetap) baseGeneral += 2;
-
-    const general = clamp(baseGeneral, 176, 200);
-    const redDot = clamp(general - (headlock ? 6 : 11), 165, 198);
-    const scope2x = clamp(general - (recoil ? 12 : 18), 155, 192);
-    const scope4x = clamp(general - (recoil ? 18 : 25), 145, 186);
-    const sniper = clamp(95 + ((factor - 0.85) * 45), 85, 130);
-    const freeLook = clamp(general - 15, 150, 190);
-
-    let fireBtn = 44;
-    if (screenClass === 'compact') fireBtn = 41;
-    else if (screenClass === 'large') fireBtn = 46;
-    else if (screenClass === 'tablet') fireBtn = 52;
-    if (onetap) fireBtn -= 2;
-
-    const hwLabel1 = document.getElementById('hw-label-1');
-    const hwVal1 = document.getElementById('hw-val-1');
-    const hwVal2 = document.getElementById('hw-val-2');
-    let hwSettingText = '';
-
-    if (currentPlatform === 'ios') {
-      hwLabel1.innerText = 'GLIDING CURSOR';
-      hwSettingText = hz >= 120 ? '115 (REFINED)' : '120 (SINGLE)';
-      hwVal1.innerText = hwSettingText;
-    } else {
-      hwLabel1.innerText = 'OPTIMAL DPI';
-      let dpi = Math.round((560 / factor));
-      dpi = Math.min(Math.max(dpi, 480), 640);
-      hwSettingText = `${dpi} DPI`;
-      hwVal1.innerText = hwSettingText;
-    }
-    hwVal2.innerText = `${fireBtn}%`;
-
-    const metrics = [
-      { label: 'General', val: general },
-      { label: 'Red Dot', val: redDot },
-      { label: '2x Scope', val: scope2x },
-      { label: '4x Scope', val: scope4x },
-      { label: 'Sniper Scope', val: sniper },
-      { label: 'Free Look', val: freeLook }
-    ];
-
-    const barsContainer = document.getElementById('sensi-bars');
-    barsContainer.innerHTML = '';
-    metrics.forEach(m => {
-      const pct = (m.val / 200) * 100;
-      barsContainer.innerHTML += `
-        <div class="sensi-row">
-          <div class="sensi-header">
-            <span>${m.label}</span>
-            <span class="sensi-val">${m.val}</span>
-          </div>
-          <div class="bar-bg"><div class="bar-fill" style="width: ${pct}%"></div></div>
-        </div>
-      `;
-    });
-
-    const dragType = factor >= 1.0 
-      ? 'Straight Fast Flick (Short 1.5cm upward swipe — do NOT over-drag on high-Hz screens).'
-      : 'J-Drag Curve (Pull fire button slightly down-right then fast up to snap onto head).';
-
-    document.getElementById('drag-guide').innerHTML = `
-      <strong>🎯 HEADSHOT EXECUTION (${name}):</strong><br>
-      Keep crosshair at chest/neck level, then use <strong>${dragType}</strong>
-    `;
-
-    lastGeneratedText = `🔥 RAYAN PRO — ${name} (${currentGame.toUpperCase()})\n• General: ${general}\n• Red Dot: ${redDot}\n• 2x Scope: ${scope2x}\n• 4x Scope: ${scope4x}\n• Sniper: ${sniper}\n• Free Look: ${freeLook}\n• ${hwLabel1.innerText}: ${hwSettingText}\n• Fire Button: ${fireBtn}%`;
-    document.getElementById('copy-btn').innerText = '📋 COPY ALL SETTINGS';
-    document.getElementById('results-box').style.display = 'block';
-  }
-
-  function copySettings() {
-    navigator.clipboard.writeText(lastGeneratedText).then(() => {
-      document.getElementById('copy-btn').innerText = '✅ COPIED TO CLIPBOARD!';
-    });
-  }
-
-  setPlatform('ios');
+_0x5d12('ios');
 </script>
 </body>
 </html>
